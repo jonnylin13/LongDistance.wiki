@@ -1,5 +1,5 @@
 # `LDNServer`
-Instantiates the WebSocket server and [LobbyService](https://github.com/jonnylin13/LongDistance/wiki/Lobby-Service).
+Instantiates the WebSocket server and [LobbyService](https://github.com/jonnylin13/LongDistance/wiki/LobbyService).
 
 ### `LDNServer(start=true, port=3000)`
 * `start` - determines whether or not the server should autostart
