@@ -6,5 +6,7 @@
 ## Start Control (sent from master)
 `{'type': 'start_control', 'session_id': sessionId}`
 # Outgoing
+## Update Request
+`{'type': 'update_request'}`
 ## Connection Acknowledgement
 `{'type': 'connect_ack','session_id': sessionId}`
