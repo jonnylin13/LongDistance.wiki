@@ -10,25 +10,27 @@ Instantiates the WebSocket server and [LobbyService](https://github.com/jonnylin
 ### `void _start()`
 Starts the socket server (unsafe).
 
-## `void _onConnection(socket, req)`
+### `void _onConnection(socket, req)`
 Handler method for incoming socket connections.
 
-## `void _onMessage(socket, msg)`
+### `void _onMessage(socket, msg)`
 Handler method for incoming socket messages.
 
-## `void _handleRequest(socket, msg)`
+### `void _handleRequest(socket, msg)`
 Handler method for requests. Sends an `ack` message back to the client to confirm reception.
 
 `_onMessage` will delegate incoming messages to `_handleRequest` first, then `handleResponse`.
 
-## `void _handleResponse(data)`
+### `void _handleResponse(data)`
 Handler method for responses.
 
-## `void start()`
+## Public methods
+
+### `void start()`
 Safe method for starting the server.
 
-## `get port()`
+### `get port()`
 Returns the port.
 
-## `void close()`
+### `void close()`
 Closes the server.
