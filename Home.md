@@ -18,19 +18,23 @@ constructor() {
     chrome.runtime.onMessage.addListener((msg, sender, sendResponse) =>
       this._onRuntimeMessage(msg, sender, sendResponse)
     );
-    console.log('<LDN> LDN has been started!');
 }
 ```
 
 Some things about `ldn.js`:
 * keeps a local variable user which is just a model that I use to hold user data
 * keeps a local ws reference to the [websocket client](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
-* tabListener listens to tab events to inject `loader.js` into the Netflix watch page (a viewing page)
-* `loader.js` is a script that injects `controller.js` into the DOM
+* instantiates a `TabListener`
+* we listen to messages sent from content scripts via `_onRuntimeMessage`
+
+## TabListener
+
+The tab listener listens to tab events and keeps the tab id of the active Netflix tab.
+* executes `loader.js` is the user is navigating to a 'watch/` url
 
 ## Loader
 
-The `loader.js` script is injected via the tab listener, and also as a content script. This is so we cover all cases (the script is loaded on a page reload, and also a Netflix page transition)
+The `loader.js` script is injected via the tab listener, and also as a content script (via `manifest.json`). This is so we cover all cases (the script is loaded on a page reload, and also a Netflix SPA page transition)
 * It injects our `controller.js` script into the DOM
 * Because our injected script no longer has access to chrome.* APIs, we have to use `window.postMessage()` to pass messages through `loader.js` as a middleman 
 
