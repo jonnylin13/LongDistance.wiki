@@ -30,7 +30,7 @@ Some things about `ldn.js`:
 ## TabListener
 
 The tab listener listens to tab events and keeps the tab id of the active Netflix tab.
-* executes `loader.js` is the user is navigating to a 'watch/` url
+* executes `loader.js` if the user is navigating to a `watch/` url
 
 ## Loader
 
