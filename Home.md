@@ -31,4 +31,4 @@ Some things about `ldn.js`:
 
 ## Server
 
-The server begins with `server.js`. A simple WebSocket server, it keeps a map of lobbies (lobbyId:lobby model) and sockets (userId:socket).
+The server begins with `server.js`. A simple WebSocket server, it keeps a map of lobbies and sockets.
