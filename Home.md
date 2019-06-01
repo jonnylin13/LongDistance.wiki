@@ -28,6 +28,12 @@ Some things about `ldn.js`:
 * tabListener listens to tab events to inject `loader.js` into the Netflix watch page (a viewing page)
 * `loader.js` is a script that injects `controller.js` into the DOM
 
+## Loader
+
+The `loader.js` script is injected via the tab listener, and also as a content script. This is so we cover all cases (the script is loaded on a page reload, and also a Netflix page transition)
+* It injects our `controller.js` script into the DOM
+* Because our injected script no longer has access to chrome.* APIs, we have to use `window.postMessage()` to pass messages through `loader.js` as a middleman 
+
 ## Popup
 
 The popup is created via `page_action` in `manifest.json`.
