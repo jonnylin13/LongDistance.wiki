@@ -34,7 +34,7 @@ The tab listener listens to tab events and keeps the tab id of the active Netfli
 
 ## Loader
 
-The `loader.js` script is injected via the tab listener, and also as a content script (via `manifest.json`). This is so we cover all cases (the script is loaded on a page reload, and also a Netflix SPA page transition)
+The `loader.js` script is executed via the tab listener, and also as a content script (via `manifest.json`). This is so we cover all cases (the script is loaded on a page reload, and also a Netflix SPA page transition)
 * It injects our `controller.js` script into the DOM
 * Because our injected script no longer has access to chrome.* APIs, we have to use `window.postMessage()` to pass messages through `loader.js` as a middleman 
 
