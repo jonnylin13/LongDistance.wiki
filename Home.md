@@ -8,7 +8,7 @@ There are two parts to this application, the client extension and the server. Th
 
 ## Extension
 
-The extension begins with `ldn.js`. This is the "[background script](https://developer.chrome.com/extensions/background_pages)" of the Chrome extension.
+The extension begins with `ldn.js`. This is the [background page](https://developer.chrome.com/extensions/background_pages) of the Chrome extension.
 
 ```javascript
 constructor() {
