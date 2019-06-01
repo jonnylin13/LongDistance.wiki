@@ -28,7 +28,16 @@ Some things about `ldn.js`:
 * tabListener listens to tab events to inject `loader.js` into the Netflix watch page (a viewing page)
 * `loader.js` is a script that injects `controller.js` into the DOM
 
+## Popup
+
+The popup is created via `page_action` in `manifest.json`.
+* Uses a map of constant keys to jQuery elements to control view state
+* We can get a reference to our background page using `getClient()`, which uses `chrome.extension.getBackgroundPage()` to get our background context
 
 ## Server
 
 The server begins with `server.js`. A simple WebSocket server, it keeps a map of lobbies and sockets.
+
+## Shared
+
+There is a `shared/` folder which contains code that is used by both the client and the server. The most important files here are the `shared/model/` objects and `constants.js`.
