@@ -34,6 +34,12 @@ The `loader.js` script is injected via the tab listener, and also as a content s
 * It injects our `controller.js` script into the DOM
 * Because our injected script no longer has access to chrome.* APIs, we have to use `window.postMessage()` to pass messages through `loader.js` as a middleman 
 
+## Controller
+
+The controller script controls all the DOM actions and events that we have to control. It uses [Mutation Observer](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to wait until the Netflix player is ready.
+* Has the basic functions `pause`, `play`, `seek`, `currentTime`, `duration`
+* Passes messages back to `ldn.js` through `loader.js` to update the `ldn.user` variable
+
 ## Popup
 
 The popup is created via `page_action` in `manifest.json`.
