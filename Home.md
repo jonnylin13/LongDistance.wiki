@@ -36,7 +36,7 @@ The `loader.js` script is injected via the tab listener, and also as a content s
 
 ## Controller
 
-The controller script controls all the DOM actions and events that we have to control. It uses [Mutation Observer](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to wait until the Netflix player is ready.
+The controller script controls all the DOM actions and events that we have to control. It uses [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to wait until the Netflix player is ready.
 * Has the basic functions `pause`, `play`, `seek`, `currentTime`, `duration`
 * Passes messages back to `ldn.js` through `loader.js` to update the `ldn.user` variable
 
